@@ -1,4 +1,4 @@
-// Synthetic inventory for this prototype. No live hotel or guest data.
+// Illustrative brochure content. Photos, specifications and facilities need operator approval.
 export const branches = [
   {
     id: "myeongdong",
@@ -7,7 +7,6 @@ export const branches = [
     title: "MYEONGDONG & INSADONG",
     district: "Jongno-gu",
     label: "THE HISTORIC HEART",
-    rate: 58,
     image: "myeongdong",
     location: "37.5729° N / 126.9900° E",
     station: "Jongno 3-ga · Lines 1, 3 & 5",
@@ -25,7 +24,6 @@ export const branches = [
     title: "DONGDAEMUN CENTRAL",
     district: "Jung-gu",
     label: "AFTER HOURS, BY DESIGN",
-    rate: 54,
     image: "dongdaemun",
     location: "37.5638° N / 127.0069° E",
     station: "Dongdaemun History & Culture Park",
@@ -34,7 +32,7 @@ export const branches = [
     text: "For the ones who stay curious after dark. Discover all-night markets, independent design and a neighborhood that never stands still.",
     ko: "밤이 되어도 호기심은 계속됩니다. 밤시장, 독립 디자인, 멈추지 않는 동네의 에너지를 만나세요.",
     tag: "DESIGN DISTRICT",
-    amenities: "Self laundry · 24/7 digital entry",
+    amenities: "Self laundry · Digital entry",
   },
   {
     id: "yeonnam",
@@ -43,7 +41,6 @@ export const branches = [
     title: "YEONNAM & HONGDAE",
     district: "Mapo-gu",
     label: "A LITTLE MORE LOCAL",
-    rate: 62,
     image: "yeonnam",
     location: "37.5617° N / 126.9250° E",
     station: "Hongik University · Exit 3",
@@ -61,7 +58,6 @@ export const branches = [
     title: "PIPE STAY — YONGSAN",
     district: "Yongsan-gu",
     label: "ROOM TO MAKE IT YOURS",
-    rate: 120,
     image: "yongsan",
     location: "37.5326° N / 126.9900° E",
     station: "Itaewon · Line 6",
@@ -79,7 +75,6 @@ export const roomTypes = [
     name: "STANDARD DOUBLE",
     ko: "스탠다드 더블",
     image: "standard",
-    extra: 0,
     area: 18,
     bed: "1 Queen Bed",
     capacity: 2,
@@ -90,7 +85,6 @@ export const roomTypes = [
     name: "MODULAR TWIN",
     ko: "모듈러 트윈",
     image: "twin",
-    extra: 4,
     area: 20,
     bed: "2 Single Beds",
     capacity: 2,
@@ -101,7 +95,6 @@ export const roomTypes = [
     name: "SUPERIOR QUEEN",
     ko: "슈페리어 퀸",
     image: "superior",
-    extra: 24,
     area: 26,
     bed: "1 Queen Bed",
     capacity: 2,
@@ -112,46 +105,10 @@ export const roomTypes = [
     name: "STUDIO APARTMENT",
     ko: "스튜디오 아파트",
     image: "studio",
-    extra: 42,
     area: 36,
     bed: "1 Queen + Sofa Bed",
     capacity: 4,
     tagline: "Unpack. Settle in. Make the city yours.",
-  },
-];
-export const offers = [
-  {
-    id: "direct",
-    eyebrow: "THE DIRECT ADVANTAGE",
-    badge: "SAVE 15%",
-    title: "GOOD STAYS.\nBETTER RATES.",
-    ko: "직접 예약의 특별한 혜택",
-    text: "Your next Seoul story starts here. Use PIPE15 for 15% off your room rate when you book direct.",
-    code: "PIPE15",
-    detail:
-      "Use PIPE15 on any demo stay for 15% off the room subtotal. Cleaning and taxes are calculated separately. This is a prototype offer, not a real promotion.",
-  },
-  {
-    id: "long",
-    eyebrow: "SLOW DOWN. STAY LONGER.",
-    badge: "7+ NIGHTS",
-    title: "LESS RUSH.\nMORE SEOUL.",
-    ko: "오래 머물수록 가까워지는 서울",
-    text: "Make yourself at home for a week or more. A little extra time, a much better rate, and a city to call your own.",
-    code: "STAY7",
-    detail:
-      "Use STAY7 for 20% off the room subtotal on stays of 7 nights or more. Discounts cannot be combined. This is a demo promotion.",
-  },
-  {
-    id: "solo",
-    eyebrow: "FOR THE INDEPENDENT SPIRIT",
-    badge: "YOUR OWN PACE",
-    title: "SOLO, NEVER\nORDINARY.",
-    ko: "혼자여도 특별한 여행",
-    text: "Early coffee. Unexpected corners. A room of your own and a neighborhood full of possibilities.",
-    code: "",
-    detail:
-      "Explore a Standard Double for your solo stay. Our demo rooms include a private bathroom, a work desk, Wi-Fi and a neighborhood guide. No special code required.",
   },
 ];
 export const pillars = [
@@ -171,10 +128,10 @@ export const pillars = [
   ],
   [
     "sun",
-    "GOOD DESIGN. HONEST PRICES.",
-    "Thoughtful details, transparent rates and no unnecessary extras.",
-    "좋은 디자인, 정직한 가격",
-    "세심한 디테일과 투명한 요금.",
+    "GOOD DESIGN. CONSIDERED DETAILS.",
+    "Thoughtful details and everyday comfort.",
+    "좋은 디자인, 세심한 디테일",
+    "세심한 디테일과 일상의 편안함.",
   ],
   [
     "chat",

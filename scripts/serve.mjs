@@ -1,6 +1,8 @@
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
+import { routes } from "../src/catalogue.js";
+import { renderDocument } from "./render.mjs";
 
 const root = resolve(process.argv[2] || "src");
 const port = Number(process.env.PORT || 4173);
@@ -14,15 +16,7 @@ const types = {
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
 };
-const routes = new Set([
-  "/",
-  "/locations",
-  "/rooms",
-  "/rooms/standard-double",
-  "/rooms/twin",
-  "/rooms/superior",
-  "/rooms/studio",
-]);
+const routeSet = new Set(routes);
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
@@ -33,7 +27,16 @@ createServer(async (req, res) => {
       res.end();
       return;
     }
-    if (routes.has(path)) file = resolve(root, "index.html");
+    if (routeSet.has(path) && root === resolve("src")) {
+      const template = await readFile(resolve("src/index.html"), "utf8");
+      res.writeHead(200, {
+        "Content-Type": types[".html"],
+        "Cache-Control": "no-cache",
+      });
+      res.end(renderDocument(template, { pathname: path, search: url.search }));
+      return;
+    }
+    if (routeSet.has(path)) file = resolve(root, `.${path}`, "index.html");
     else if ((await stat(file)).isDirectory())
       file = resolve(file, "index.html");
     res.writeHead(200, {
@@ -44,10 +47,9 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
     res.end(
-      (await readFile(resolve(root, "index.html"), "utf8")).replace(
-        'data-page="auto"',
-        'data-page="404"',
-      ),
+      renderDocument(await readFile(resolve("src/index.html"), "utf8"), {
+        status: 404,
+      }),
     );
   }
 }).listen(port, "0.0.0.0", () =>
