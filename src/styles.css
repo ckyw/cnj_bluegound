@@ -1,4 +1,11 @@
 @charset "UTF-8";
+@font-face {
+  font-family: "PipeRiformaLL-Regular";
+  src: url("/assets/fonts/PipeRiformaLL-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
   --ink: #171717;
   --paper: #f8f8f6;
@@ -98,6 +105,15 @@ h1 {
 }
 h2 {
   font-size: clamp(38px, 4vw, 62px);
+}
+main[data-page="home"] h2 {
+  font-family: "PipeRiformaLL-Regular", Arial, sans-serif;
+  font-weight: 400;
+}
+main[data-page="home"] > .manifesto > h2,
+main[data-page="home"] #about > div:first-child > h2 {
+  font-family: var(--display);
+  font-weight: 600;
 }
 h3 {
   font-size: 26px;
@@ -441,7 +457,9 @@ a .icon {
   margin-bottom: 23px;
 }
 .hero h1 {
-  font-size: clamp(78px, 10.5vw, 164px);
+  font-family: "PipeRiformaLL-Regular", Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(78px, 10vw, 164px);
   letter-spacing: -0.04em;
   line-height: 1;
   white-space: nowrap;
@@ -1702,7 +1720,7 @@ dialog::backdrop {
     letter-spacing: 0.2em;
   }
   .hero h1 {
-    font-size: 11vw;
+    font-size: 10vw;
   }
   .hero-description {
     font-size: 14px;
@@ -2038,7 +2056,7 @@ dialog::backdrop {
     display: block;
   }
   .hero h1 {
-    font-size: 23vw;
+    font-size: 17.25vw;
     line-height: 0.98;
     white-space: normal;
     letter-spacing: -0.035em;
@@ -2682,24 +2700,34 @@ dialog::backdrop {
   }
 }
 
-.brand-wordmark {
+.brand-logo {
+  position: relative;
   display: block;
-  width: 76px;
-  height: 34px;
-  object-fit: contain;
+  width: 48px;
+  height: 62px;
+  overflow: hidden;
   flex-shrink: 0;
+  mix-blend-mode: multiply;
+}
+.brand-wordmark {
+  position: absolute;
+  display: block;
+  width: 192%;
+  height: auto;
+  max-width: none;
+  left: -46%;
+  top: -23.3%;
+  object-fit: contain;
 }
 @media (max-width: 800px) {
-  .brand-wordmark {
-    width: 68px;
-    height: 31px;
+  .brand-logo {
+    width: 40px;
+    height: 52px;
   }
 }
-@media (max-width: 520px) {
-  .brand-wordmark {
-    width: 64px;
-    height: 29px;
-  }
+.site-footer .brand-logo {
+  width: 60px;
+  height: 78px;
 }
 
 /* Brochure navigation and official booking handoff. */

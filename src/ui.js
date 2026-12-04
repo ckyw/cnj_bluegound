@@ -9,6 +9,10 @@ export const escape = (value) =>
 export function image(name, alt, cls = "", eager = false) {
   return `<img src="/assets/images/${name}.jpg" alt="${escape(alt)}" class="${cls}" loading="${eager ? "eager" : "lazy"}" ${eager ? 'fetchpriority="high"' : ""} decoding="async">`;
 }
+// Original brand asset: pipe/logo/pipe_logotype_instagram_2.jpg.
+export function brandLogo() {
+  return '<span class="brand-logo"><img class="brand-wordmark" src="/assets/pipe-logotype.jpg" width="1333" height="1333" alt="PIPE"></span>';
+}
 const iconPaths = {
   arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
   back: '<path d="M20 12H4m6-6-6 6 6 6"/>',

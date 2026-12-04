@@ -15,6 +15,7 @@ const types = {
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
+  ".otf": "font/otf",
 };
 const routeSet = new Set(routes);
 createServer(async (req, res) => {
