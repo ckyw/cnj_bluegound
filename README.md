@@ -1,101 +1,99 @@
-# The Pipe Hotel — Seoul booking prototype
+# The Pipe Hotel — Seoul brochure preview
 
-제공된 디자인 시안의 흑백 에디토리얼 스타일을 기반으로 만든 반응형 호텔 예약 프로토타입입니다. 실행 의존성 없이 HTML, CSS, JavaScript ES modules로 동작하며 Node.js는 로컬 서버·빌드·검증에만 사용합니다.
+기존 PIPE 프로토타입의 흑백 에디토리얼 디자인을 유지한 지점·객실 소개 사이트입니다. 방문자는 자체 사이트에서 공간을 살펴본 뒤 실제 링크를 통해 기존 Guesty 공식 예약 페이지로 이동합니다. HTML, CSS, JavaScript ES modules를 사용하며 새 프레임워크·DB·예약 API는 도입하지 않았습니다.
 
-## 로컬 실행
+## 실행과 검수
 
-Node.js 22 이상이 필요합니다.
+Node.js 22 이상과 npm을 사용합니다.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-주소: http://localhost:4173
-
-빌드 결과를 직접 확인하려면:
+기본 주소는 http://localhost:4173 입니다. `PORT=4176 npm run dev`처럼 포트를 변경할 수 있습니다. 개발 서버는 요청한 경로와 지점 쿼리에 맞는 소개 HTML을 렌더링합니다.
 
 ```sh
-npm run build
-npm run preview
+npm run check       # JavaScript 구문 검사, Node 테스트, 정적 빌드
+npm run preview     # dist/의 실제 정적 빌드 결과를 확인
+npm run test:e2e    # 실행 중인 로컬 서버를 Chromium으로 검수
 ```
 
-포트 변경: `PORT=4174 npm run dev`
+Playwright 브라우저가 없는 경우 `npx playwright install chromium`으로 준비합니다. 별도 lint/typecheck 스크립트는 없습니다. 기존 JavaScript 구문 검사와 테스트, 빌드를 사용합니다.
 
-## 화면과 기능
+```sh
+BASE_URL=http://127.0.0.1:4176 CHECK_EXTERNAL_BOOKING=1 npm run test:e2e
+```
 
-- `/`: 홈, 지점 카드, 프로모션, 브랜드 소개, 데모 후기, FAQ
-- `/locations`: 4개 지점과 지점별 필터, 동네 소개, 안내용 지도
-- `/rooms`: 날짜·지점·인원에 따른 데모 객실 검색, 객실 유형 필터와 가격 정렬
-- `/rooms/standard-double`, `/rooms/twin`, `/rooms/superior`, `/rooms/studio`: 객실 상세, 사진 갤러리, 예약 요약, 데모 예약 완료
-- 알 수 없는 경로: HTTP 404와 복귀 화면
-- 공통 헤더·푸터: 로컬 SVG 로고. 로고 클릭으로 홈 이동
-- 모바일 메뉴·하단 예약 버튼, 주요 UI의 EN/KO 전환, USD/KRW 전환
-- 기본 여행 날짜: 접속한 기기의 오늘 기준 7일 뒤부터 3박
-- 검색 조건은 URL과 sessionStorage, 언어·통화는 localStorage에 저장
-- `PIPE15`: 객실 소계 15% 할인
-- `STAY7`: 7박 이상 객실 소계 20% 할인, 중복 할인 불가
+`CHECK_EXTERNAL_BOOKING=1`은 비로그인 새 세션에서 기본 Guesty 주소의 접근까지만 확인합니다. 예약·결제는 제출하지 않습니다. 외부 연결의 통신 실패는 검수 실패로 기록됩니다.
 
-## 데이터와 한계
+## 페이지와 탐색
 
-실제 예약·결제·재고 조회·회원 로그인·이메일 발송·문의 접수는 연결되어 있지 않습니다. 모든 객실, 요금, 할인, 정책 및 후기는 데모 데이터입니다. 뉴스레터 이메일은 전송하거나 저장하지 않으며 예약에 개인정보를 입력하지 않습니다.
+- `/`: 기존 히어로·브랜드 이야기·지점 카드·예약 안내·FAQ
+- `/locations`: 지점 소개, 정적인 지점 필터, 동네 안내용 지도
+- `/rooms`: 객실·공간 소개 카탈로그
+- `/rooms?branch=yeonnam` 등: 지점 소개와 해당 지점의 객실 콘셉트
+- `/rooms/standard-double`, `/rooms/twin`, `/rooms/superior`, `/rooms/studio`: 사진 갤러리·설명·시설·공식 예약 안내
+- 알 수 없는 경로: HTTP 404와 복귀 링크
 
-요금은 USD 정수 센트로 계산합니다. 객실 요금 × 숙박일 × 객실 수에 할인을 적용한 뒤 객실당 $18의 준비 비용과 10% 세금을 더합니다. KRW는 **예시 고정 환율 1 USD = 1,350원**을 적용합니다. 이 값은 실시간 환율이 아닙니다. 데모 검색은 1–30박, 1–8명, 1–4객실을 지원합니다.
+`branch`만 소개 지점을 식별합니다. 이전 날짜·인원·프로모션 쿼리는 무시하며 현재 URL의 마케팅 파라미터를 일괄 삭제하지 않습니다. 새 내부 탐색 링크에는 예약 조건을 붙이지 않습니다.
 
-영문 브랜드 헤드라인과 일부 소개 문구는 언어 전환 시에도 유지됩니다. 지도는 축척이 없는 안내용 SVG입니다. Google Fonts를 외부에서 로드하며 그 밖의 사이트 이미지와 로고는 로컬 파일로 제공합니다.
+EN/KO 전환과 언어 저장을 유지합니다. 이전 `pipe-stay` 세션과 `pipe-currency` 설정만 정리하며 다른 저장소 데이터는 보존합니다. 요금·환율·할인·숙박일수 계산, 재고 검색, 데모 예약과 가짜 예약번호, 미작동 구독 폼, 샘플 후기는 제거했습니다.
+
+## 공식 예약 링크
+
+기본 주소: **https://book.thepipehotel.com/en**
+
+`src/booking.js`의 공통 설정과 `src/views.js`의 재사용 `bookingLink` 렌더러가 모든 예약 CTA를 관리합니다. 확인된 지점·상품별 매핑은 아직 없으며 모든 CTA는 기본 주소로 연결됩니다.
+
+매핑을 추가할 때에는 Guesty에서 영구 링크를 확인하고, 비로그인 새 세션에서 지점·상품 일치를 검증해야 합니다. 객실 키는 `branch/room` 형태로 지점을 포함합니다. 목적지는 정확한 객실 → 지점 → 기본 주소 순서로 선택합니다. 검색·세션·checkout URL이나 추측한 listing ID를 저장하지 않습니다.
+
+지점·객실 안내에는 공식 페이지에서 지점과 날짜를 선택해야 한다는 설명을 표시합니다. 한국어에서는 현재 예약 페이지가 영어로 제공된다는 안내도 표시합니다. 미검증 `/ko`, `/ja` 경로는 생성하지 않습니다.
+
+모든 예약 CTA는 같은 탭에서 열리는 `<a href>`입니다. 빌드 시 주요 화면을 미리 HTML로 생성하므로 JavaScript를 비활성화해도 소개 탐색과 예약 링크를 사용할 수 있습니다. 언어 전환·시각적 필터·갤러리 모달은 JavaScript가 필요합니다. 정적 호스팅의 쿼리별 카탈로그 반영은 JavaScript로 보완합니다.
+
+모바일 하단 CTA는 페이지의 지점·객실 컨텍스트를 사용합니다. safe-area와 푸터 여유 공간을 확보하고 메뉴·사진 모달이 열리면 숨깁니다. 갤러리는 방향키, Tab 순환, Escape, 트리거로의 포커스 복귀를 지원합니다.
+
+## 분석과 콘텐츠 확인
+
+GA4/GTM 계정이나 ID는 추가하지 않았습니다. 기존 `gtag` 또는 `dataLayer`가 있을 때만 `booking_handoff` 확장 지점이 동작합니다. 두 구조가 모두 있으면 `gtag` 한 번만 호출합니다. 추적 실패나 미설치 상태에서도 링크 이동을 지연하거나 막지 않습니다.
+
+속성은 CTA 위치, 페이지 경로, 지점 키, 객실 키, 언어, 목적지 종류로 제한합니다. 예약 완료·purchase 이벤트를 만들지 않으며 날짜·이메일·결제정보·전체 쿼리는 보내지 않습니다. 실제 분석 수집과 동의 처리는 향후 운영 측 설정 후 검증해야 합니다.
+
+사진·객실 제원·시설은 기존 시안 자료이며 운영 승인 전입니다. 카탈로그·상세와 푸터에 예시 안내를 표시합니다. 취소 혜택·할인·24시간 지원·체크인 시간 등 미확인 운영 정책은 표시하지 않습니다. 기존 운영 홈페이지에서 확인한 `contact@pipecompany.kr`만 문의 링크로 사용합니다. 지도의 축척·정확한 위치는 안내용입니다. 검색 색인은 기존처럼 `noindex, nofollow`로 유지합니다.
 
 ## 소스 구조
 
 ```text
 src/
-  index.html       공통 HTML shell
-  app.js           화면 렌더링, 내비게이션, 다이얼로그와 이벤트
-  booking.js       날짜 검증, 검색 매개변수, 요금 계산
-  data.js          가상 지점·객실·혜택 데이터
-  styles.css       반응형 디자인
-  assets/          SVG 로고·파비콘과 시안 이미지
+  index.html      공통 HTML shell
+  app.js          언어, 필터, 모바일 메뉴, 갤러리와 이벤트
+  views.js        공통 링크와 소개 화면의 순수 HTML 렌더러
+  booking.js      검증된 예약 목적지, EN/KO 문구, 선택적 분석 어댑터
+  catalogue.js    지점·객실 관계, 경로와 소개 링크
+  ui.js           HTML escaping, 기존 이미지·아이콘 헬퍼
+  data.js         승인 전 지점·객실 소개 자료
+  styles.css      기존 반응형 디자인과 브로슈어 CTA 스타일
+  assets/         기존 로컬 이미지와 SVG
 scripts/
-  build.mjs        src → dist, 경로별 HTML과 404 생성
-  serve.mjs        로컬 HTTP 서버
-  smoke.mjs        Playwright 브라우저 검증
-  fetch-assets.py  시안 이미지의 로컬 작업 사본 생성(macOS curl·sips)
-  asset-sources.json  이미지별 원본 URL
-tests/
-  booking.test.mjs 날짜·가격·비정상 입력 테스트
+  render.mjs      HTML shell과 화면 렌더링 결합
+  build.mjs       7개 경로와 404 HTML 생성
+  serve.mjs       개발·정적 프리뷰 서버
+  smoke.mjs       Playwright 사용자 여정 검수
+  asset-sources.json  기존 이미지 원본 출처
+  fetch-assets.py 원본 이미지 작업 사본 생성
+ tests/
+  booking.test.mjs 목적지 우선순위·레거시 URL·추적 장애·HTML 검수
 ```
 
-디자인 원본은 로컬 `stitch_boutique_hotel_booking_redesign/`의 `DESIGN.md`, `code.html`, `screen.png`입니다. 원본 폴더와 ZIP은 변경·업로드하지 않고 `.gitignore`에 제외했습니다. 사이트는 `src/`를 기준으로 유지합니다. 이미지 원본 URL은 `scripts/asset-sources.json`에 기록했습니다.
+검수 JSON과 화면 자료는 Git에서 제외한 `.tmp/`에 저장합니다. 원본 시안 폴더와 첨부 작업 지시서는 보존합니다.
 
-## 검증
-
-```sh
-npm run check
-npx playwright install chromium  # 최초 브라우저 테스트 환경 준비
-npm run build
-npm run preview                 # 별도 터미널
-npm run test:e2e
-```
-
-`check`는 JavaScript 구문 검사, Node 내장 테스트, 정적 빌드를 수행합니다. `test:e2e`는 데스크톱·모바일 화면, 날짜/지점/인원 전달, 검색·정렬·필터, 할인과 총액, 사진 키보드 이동, 데모 예약 완료, 뉴스레터·FAQ, 언어·통화, 빈 결과 및 404를 Chromium에서 확인합니다. 캡처와 검증 요약은 `.tmp/`에 저장하며 Git에서 제외합니다.
-
-배포 주소 검증: `BASE_URL=https://your-project.vercel.app npm run test:e2e`
-
-## GitHub → Vercel
+## GitHub와 Vercel
 
 저장소: https://github.com/ckyw/cnj_bluegound
 
-Vercel의 Git 연동에서 위 저장소를 가져오고 아래 설정을 사용합니다.
+기존 프로젝트 별칭: https://cnjbluegound.vercel.app/
 
-| 항목                  | 값              |
-| --------------------- | --------------- |
-| Framework Preset      | Other           |
-| Root Directory        | 저장소 루트     |
-| Build Command         | `npm run build` |
-| Output Directory      | `dist`          |
-| Node.js               | 22 이상         |
-| Environment variables | 필요 없음       |
-| Production Branch     | `main`          |
+Vercel 배포 메타데이터에서 위 별칭이 이 저장소의 `main` 커밋 `dd07b91038b0d9f6938c01c1d88baf9540f478ee`에 연결된 것을 2026-12-03 확인했습니다.
 
-`vercel.json`에 빌드·출력·clean URL 설정이 포함되어 있습니다. Git 연동 후 main push는 production, 다른 브랜치 push는 preview 배포로 이어집니다. 사이트 복구는 Vercel의 이전 배포를 다시 승격하거나 수정 커밋을 main에 push하는 방식으로 수행할 수 있습니다.
-
-정식 서비스로 전환할 때에는 실제 객실 API·예약 서버·결제·동의 절차·운영 정책·검증된 콘텐츠를 별도 구현해야 합니다.
+기존 설정은 Framework `Other`, Build Command `npm run build`, Output Directory `dist`, Node.js 22 이상입니다. 환경 변수는 필요 없습니다. `vercel.json`의 clean URL과 경로 설정을 유지합니다. 기존 Git 워크플로우에 따르면 `main` push는 production, 별도 브랜치 push는 preview 대상입니다. 이번 작업은 독립 브랜치의 검수·프리뷰만 대상으로 하며 main 병합, 운영 배포, DNS, Guesty 관리자 설정은 범위에 포함하지 않습니다.
